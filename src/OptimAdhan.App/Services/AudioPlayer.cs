@@ -61,10 +61,25 @@ public sealed class AudioPlayer
 
         Log.Info($"Playing {System.IO.Path.GetFileName(path)} at volume {volume}");
         var player = _player ??= CreatePlayer();
-        player.Volume = Math.Clamp(volume, 0, 100) / 100.0;
+        player.Volume = ToPlayerVolume(volume);
         player.Source = _source;
         player.Play();
     }
+
+    /// <summary>
+    /// Changes the volume of the sound playing now, so a change made during an Adhan applies at once
+    /// rather than first to the Dua that follows it.
+    /// </summary>
+    /// <param name="volume">0–100.</param>
+    public void SetVolume(int volume)
+    {
+        if (IsPlaying && _player is { } player)
+        {
+            player.Volume = ToPlayerVolume(volume);
+        }
+    }
+
+    private static double ToPlayerVolume(int volume) => Math.Clamp(volume, 0, 100) / 100.0;
 
     public void Stop()
     {

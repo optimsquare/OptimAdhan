@@ -1,5 +1,6 @@
 {
-  "_comment": "Source recording for each bundled Adhan, the Dua after the Adhan (one recording for every prayer) and the spoken Ramadan reminders; sources are relative to this folder. Run tools/pack-adhan-audio.cs after changing this file. The source files are never modified; see docs/AUDIO.md.",
+  "_comment": "Source recording for each bundled Adhan, the Dua after the Adhan (one recording for every prayer) and the spoken Ramadan reminders; sources are relative to this folder. Run tools/pack-adhan-audio.cs after changing this file. The source files are never modified; see docs/AUDIO.md. 'loudness' is the level every packed recording is normalized to (ITU-R BS.1770-4 integrated loudness, true-peak ceiling).",
+  "loudness": { "integratedLufs": -16.0, "truePeakDbtp": -1.0 },
   "adhan": [
     { "id": "adhan-1", "source": "e9bb86af0d30.mp3" },
     { "id": "adhan-2", "source": "166d1f7c435a.mp3" },

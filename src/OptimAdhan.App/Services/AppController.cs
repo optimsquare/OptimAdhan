@@ -94,6 +94,11 @@ public sealed class AppController : IDisposable
             StartupRegistration.Apply(Settings.StartWithWindows);
         }
 
+        if (previous.Adhan.Volume != Settings.Adhan.Volume)
+        {
+            Audio.SetVolume(Settings.Adhan.Volume); // one volume for whatever is playing: Adhan, Dua or reminder
+        }
+
         if (previous.Location != Settings.Location
             || previous.Calculation != Settings.Calculation
             || previous.Adhan != Settings.Adhan

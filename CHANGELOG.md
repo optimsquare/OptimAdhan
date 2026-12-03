@@ -3,6 +3,25 @@
 All notable changes to OptimAdhan. Versions follow `<Version>` in `src/OptimAdhan.App/OptimAdhan.App.csproj`,
 which also names the installer.
 
+## 0.5.1 — 2026-12-03
+
+### Even loudness across the audio library
+- The Dua after the Adhan no longer comes in louder than the Adhan. The recordings themselves were the cause:
+  the Dua was mastered at −8.7 LUFS, the Adhans ranged from −7.2 to −13.1 LUFS and the reminders from
+  −11.9 to −19.3, so the Dua was up to 4.5 LU louder than the Adhan before it. Packing and playback were
+  not at fault.
+- Every bundled recording is now normalized to −16 LUFS (true peak at most −1 dBTP). The Dua is within
+  0.8 LU of every Adhan, and the Adhans are within 0.7 LU of each other, so previews and scheduled playback
+  sound equally loud whichever recording is chosen.
+- The Adhans (MP3) are adjusted losslessly, with no re-encoding; their quality is exactly the original's. Adhan 2
+  and Adhan 5 no longer clip in Windows' decoder. The Dua and reminders (WAV) get an exact gain; four reminders
+  needed a little peak limiting (at most 0.9 dB). Audio format, length and the `.oadh` container are unchanged,
+  and the source recordings are untouched.
+- Moving the volume slider now changes the sound that is already playing, so a change made during the
+  Adhan carries straight into the Dua instead of taking effect only when the Dua starts.
+- `tools/pack-adhan-audio.cs` measures (ITU-R BS.1770-4) and normalizes while packing; `-- --measure` reports
+  the loudness of the files the app ships. See docs/AUDIO.md.
+
 ## 0.5.0 — 2026-11-07
 
 ### Play Dua After Adhan
